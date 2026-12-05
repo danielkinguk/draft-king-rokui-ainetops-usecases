@@ -2,14 +2,13 @@
 
 
 
-Network Working Group                                           R. Rokui
+AINETOPS                                                        R. Rokui
 Internet-Draft                                                     Ciena
 Intended status: Informational                                   D. King
-Expires: 15 April 2027                              Lancaster University
-                                                                   C. Li
+Expires: 8 June 2027                                Lancaster University
                                                                    Q. Wu
                                                                   Huawei
-                                                         12 October 2026
+                                                         5 December 2026
 
 
           Artificial Intelligence (AI) for Network Operations
@@ -37,6 +36,13 @@ Abstract
    evolution of IETF protocols to support AINetOps-driven network
    management.
 
+Discussion Venues
+
+   This note is to be removed before publishing as an RFC.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/danielkinguk/draft-king-rokui-ainetops-usecases.
+
 Status of This Memo
 
    This Internet-Draft is submitted in full conformance with the
@@ -52,7 +58,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 15 April 2027.
+   This Internet-Draft will expire on 8 June 2027.
 
 Copyright Notice
 
@@ -104,36 +110,28 @@ Table of Contents
        5.12.2.  Intrusion Detection and Prevention
        5.12.3.  Security Policy Automation
      5.13. Multi-Agent Interworking
+     5.14. Human on the Loop
    6.  AINetOps Scenarios and Use-cases
      6.1.  Network Active and Reactive Assurance
      6.2.  Network Pro-active Assurance
      6.3.  Network Anomaly Detection
-     6.4.  Network Predictive Maintenance
-     6.5.  Detection of Network Misconfiguration
-     6.6.  Generate Node Configuration
-     6.7.  Cognitive Search On Internal Operator Data
-     6.8.  Network Operator Assistant
-     6.9.  Gen-AI based Network Operational Insights
-     6.10. Network Traffic Prediction
-     6.11. Multi-layer Use-case
-     6.12. Multi-layer Network Planning
-     6.13. Causality Discovery
-     6.14. Network Clean Up
-     6.15. Multi Agent Interworking
-     6.16. Network Traffic Management
-       6.16.1.  Short term approaches
-       6.16.2.  Inference
-       6.16.3.  Longer term view
-     6.17. AI-Driven Resilience Testing
-     6.18. Energy Efficiency Optimization
-     6.19. AI-Driven Green Energy Optimization
-     6.20. AI-Driven Policy Enforcement and Compliance Auditing
-     6.21. AI-Driven Network Slicing Optimization
-     6.22. Other Use Cases
-   7.  Security Considerations
-   8.  References
-     8.1.  Normative References
-     8.2.  Informative References
+     6.4.  Cognitive Search On Internal Operator Data
+     6.5.  Multi-layer Network Planning
+     6.6.  Multi Agent Interworking
+     6.7.  Network Traffic Management
+       6.7.1.  Short term approaches
+       6.7.2.  Inference
+       6.7.3.  Longer term view
+     6.8.  AI-Driven Resilience Testing
+     6.9.  Energy Efficiency Optimization
+     6.10. AI-Driven Green Energy Optimization
+     6.11. AI-Driven Policy Enforcement and Compliance Auditing
+     6.12. AI-Driven Network Slicing Optimization
+   7.  Agent Observability, Intervention, and Control
+   8.  Security Considerations
+   9.  References
+     9.1.  Normative References
+     9.2.  Informative References
    Appendix A.  IANA Considerations
    Acknowledgments
    Contributors
@@ -173,9 +171,10 @@ Table of Contents
    integrating AINetOps into existing networks.
 
    This document provides a foundation for advancing IETF protocols and
-   architectures to enable AINetOps-driven network operations and
-   prevent non-deterministic outcome introduced by AINetOPs by exploring
-   these use cases, the requirements, and their implications.
+   architectures to enable AINetOps-driven network operations, and to
+   manage the non-deterministic outcomes that AINetOps agents can
+   introduce, by exploring these use cases, the requirements, and their
+   implications.
 
 1.1.  Background
 
@@ -235,8 +234,13 @@ Table of Contents
    management agents can be continuously monitored, intervened upon, and
    controlled when they misbehave, including trajectory records of agent
    behavior, human oversight, and standardized intervention and recovery
-   mechanisms.  Section 7 discusses these considerations as they apply
-   across the use cases in this document.
+   mechanisms.  The ICON problem statement [I-D.wnd-opsawg-icon-ps]
+   analyzes the gaps in existing observability, guardrail, and
+   intervention approaches, and [I-D.mcw-opsawg-icon-requirements]
+   defines an architectural framework and requirements for agent
+   observability, control, and intervention.  Section 7 discusses these
+   considerations as they apply across the use cases in this document,
+   and the use cases in Section 6 illustrate them.
 
    Discussion of the integration of AI/ML into network operations using
    IETF technologies takes place on the AINETOPS non-working-group
@@ -283,9 +287,35 @@ Table of Contents
          the interaction between computers and humans through natural
          language.
 
+   *  Agentic AI:  AI systems, typically built on Gen-AI models, that
+         autonomously plan and execute multi-step workflows, invoking
+         tools and acting on their environment to achieve a goal.
+
    *  AINetOps:  Artificial Intelligence for Network Operations refers
          to the application of AI, ML, and generative-AI techniques to
          enhance and automate network operations.
+
+   *  Network Management Agent (NMA):  An AI-based agent that performs
+         network management tasks on behalf of an operator, as described
+         in [I-D.zhao-nmop-network-management-agent].  This document
+         uses "network management agent" and "agent" interchangeably.
+
+   *  Human-in-the-Loop:  An operating mode in which a human approves an
+         agent's action before it is executed.
+
+   *  Human-on-the-Loop:  An operating mode in which an agent acts
+         autonomously while a human supervises its behavior and can
+         intervene, suspend, correct, or terminate it.
+
+   *  AI Guardrail:  A mechanism that constrains the inputs, outputs, or
+         actions of an agent to an operator-defined safe envelope; see
+         [I-D.wnd-opsawg-icon-ps] for a discussion of guardrails and
+         their limitations.
+
+   *  Trajectory Record:  A structured trace of the reasoning steps,
+         tool invocations, actions, and observations that an agent
+         follows to reach its conclusion, used for observability,
+         evaluation, and accountability.
 
    *  Closed-Loop Optimization:  Automated feedback-driven processes for
          continuously improving network performance and reliability.
@@ -323,10 +353,12 @@ Table of Contents
    and realistic outputs, pushing the boundaries of what AI can achieve
    in terms of creativity and innovation.
 
-   agentic AI autonomously plans and executes multi-step workflows to
+   Agentic AI autonomously plans and executes multi-step workflows to
    achieve a specific goal.  Generative AI focuses on creation (text,
    images, code).  Agentic AI focuses on action, decision-making, and
-   problem-solving.
+   problem-solving.  Agentic AI systems are typically built on Gen-AI
+   models, which is why they are shown within Gen-AI in Figure 1; the
+   distinction is one of role (taking action) rather than of technique.
 
    Figure 1 shows the relationship between AI, ML, Deep Learning, and
    Gen-AI.
@@ -1120,6 +1152,45 @@ Table of Contents
    activities, and with the GRASP-based rendezvous mechanism described
    in [I-D.carpenter-anima-grasp-rendezvous].
 
+5.14.  Human on the Loop
+
+   Human oversight is integrated into the AI-driven network management
+   and operation loop, providing closed-loop safeguards for critical
+   decisions and enabling human-agent collaboration.  Depending on the
+   risk of the task, the agent operates either with a human in the loop
+   (approval is required before an action is executed) or with a human
+   on the loop (the agent acts autonomously while the operator
+   supervises and can intervene).
+
+   Interaction with the system is typically provided through natural
+   language interfaces that allow operators to review decisions, request
+   explanations, and provide guidance when necessary.
+
+   Implementations typically support conversational interaction via chat
+   copilot platforms (for natural language) and structured APIs (for
+   workflow-based operations).  They also maintain trajectory records or
+   accountability logs of all human and agent interactions, including
+   intent submissions, approvals, and interventions.
+
+   Key interaction modes between human operators and agents include:
+
+   *  Decision Approval: The network management agent escalates critical
+      tasks (e.g., core route changes, bulk configuration deletions) via
+      the AI guardrail assistant to human operators for approval,
+      providing context such as simulation results and risk assessments.
+
+   *  Intervention and Guidance: Human operators intervene in ongoing
+      tasks (e.g., correcting a fault diagnosis) or provide expert
+      guidance (e.g., updating troubleshooting rules) to agents.
+
+   *  Feedback Provision: Human operators submit feedback to the AI
+      guardrail assistant on agent performance or misbehavior (e.g.,
+      incorrect configuration suggestions) to drive continuous
+      improvement.
+
+   The observability, intervention, and control mechanisms that make
+   human oversight possible are discussed in Section 7.
+
 6.  AINetOps Scenarios and Use-cases
 
    {Editor's note: This is a work in progress.  More use cases will be
@@ -1168,6 +1239,7 @@ Table of Contents
    identification and resolution of network issues as they arise,
    ensuring that any disruptions or degradations are promptly addressed.
    By employing AINetOps techniques, network engineers can quickly
+
    pinpoint the root cause of problems, whether they originate in the IP
    layer, the optical layer, or across both.  This reactive approach is
    essential for minimizing downtime and maintaining the quality of
@@ -1228,7 +1300,7 @@ Table of Contents
      (D) Start troubleshooting using Gen-AI multi-agent dynamic workflow
      (E) Optional remedial actions
 
-           Figure 3: Multi-layer Reactive Assurance Using Gen-AI
+        Figure 3: Multi-layer Reactive Assurance Using Gen-AI
 
    In both reactive and active assurance, network faults have already
    occurred.  These faults may include impairments such as optical fiber
@@ -1274,9 +1346,7 @@ Table of Contents
      (D) Start troubleshooting using Gen-AI multi-agent dynamic workflow
      (E) Optional remedial actions
 
-            Figure 4: Multi-layer Active Assurance Using Gen-AI
-
-   More to be added.
+         Figure 4: Multi-layer Active Assurance Using Gen-AI
 
 6.2.  Network Pro-active Assurance
 
@@ -1289,7 +1359,7 @@ Table of Contents
    As illustrated in Figure 5, achieving proactive assurance involves
    running multiple processes that continuously monitor network
    performance.  These processes collect and analyze a wide array of
-   network telemetry data, including performance monitoring (PM) data,
+   network telemetry data—including performance monitoring (PM) data,
    alarms, logs, network topology, and inventory details (Step A).  By
    employing various techniques including advanced AI/ML algorithms,
    these processes provide real-time trending and forecasting insights,
@@ -1344,9 +1414,7 @@ Table of Contents
      (D) Start troubleshooting using Gen-AI multi-agent dynamic workflow
      (E) Optional remedial actions
 
-          Figure 5: Multi-layer Pro-active Assurance Using Gen-AI
-
-   More to be added.
+       Figure 5: Multi-layer Pro-active Assurance Using Gen-AI
 
 6.3.  Network Anomaly Detection
 
@@ -1410,28 +1478,28 @@ Table of Contents
       Figure 6 illustrates the high-level architecture of an AI-based
       network anomaly detection system:
 
-                            +-------------------+
-                            |                   |
-                            |    Analysis       |
-               +----------->|      Layer        |------------+
-               |            |     (AI/ML)       |            |
-               |            +-------------------+            |
-               |                                             |
-               |                                             v
-      +-------------------+                       +-----------------+
-      |                   |                       |                 |
-      |  Data Collection  |                       |    Response     |
-      |      Layer        |<------+       +-------|      Layer      |
-      |                   |       |       |       |                 |
-      +-------------------+       |       |       +-----------------+
-                                  |       |resolve incidents, etc
-                         monitor  |       |
-                                  |       v
-                           +-------------------+
-                           |  Network Devices  |
-                           | (Routers, Switches|
-                           | Endpoints, etc.)  |
-                           +-------------------+
+                               +-------------------+
+                               |                   |
+                               |    Analysis       |
+                  +----------->|      Layer        |------------+
+                  |            |     (AI/ML)       |            |
+                  |            +-------------------+            |
+                  |                                             |
+                  |                                             v
+         +-------------------+                       +-----------------+
+         |                   |                       |                 |
+         |  Data Collection  |                       |    Response     |
+         |      Layer        |<------+       +-------|      Layer      |
+         |                   |       |       |       |                 |
+         +-------------------+       |       |       +-----------------+
+                                     |       |resolve incidents, etc
+                            monitor  |       |
+                                     |       v
+                              +-------------------+
+                              |  Network Devices  |
+                              | (Routers, Switches|
+                              | Endpoints, etc.)  |
+                              +-------------------+
 
          Figure 6: Architecture of network anomaly detection system
 
@@ -1443,18 +1511,18 @@ Table of Contents
 
       -  Northbound API: Provides a standardized interface for external
          systems to query anomaly detection results and receive
-         alerts.This API should align with RESTCONF [RFC8040] for
+         alerts.This API should align with RESTCONF (RFC 8040) for
          consistency with IETF standards.
 
       -  Southbound API: Allows the anomaly detection system to interact
          with network devices for data collection and response actions.
-         This API may use NETCONF [RFC6241] or RESTCONF [RFC8040] for
+         This API may use NETCONF (RFC 6241) or RESTCONF (RFC 8040) for
          device management.
 
       -  Model Management API: Enables the deployment, updating, and
          monitoring of AI models used in the analysis layer.  This API
-         should support secure communication as defined in [RFC8446]
-         (TLS 1.3).
+         should support secure communication as defined in RFC 8446 (TLS
+         1.3).
 
       These APIs should adhere to RESTful principles or other widely
       adopted standards to ensure ease of integration.
@@ -1462,34 +1530,34 @@ Table of Contents
       Figure 7 illustrates the interaction between the anomaly detection
       system and external components via the defined interfaces:
 
-       +-----------------------------------------------------------+
-       |                       External Systems                    |
-       +-----------------------------------------------------------+
-          ^                          ^
-          |  Northbound API          | Model Management API
-          |                          |
-          |                 +-------------------+
-          |                 |                   |
-          |                 |    Analysis       |
-          |    |----------->|      Layer        |------------|
-          |    |            |     (AI/ML)       |            |
-          |    |            +-------------------+            |
-          |    |                                             |
-          |    |                                             v
-      +-------------------+                       +-----------------+
-      |                   |                       |                 |
-      |  Data Collection  |                       |    Response     |
-      |      Layer        |<------|       |-------|      Layer      |
-      |                   |       |       |       |                 |
-      +-------------------+       |       |       +-----------------+
-                                  |       |
-                Southbound API    |       | Southbound API
-     (NETCONF, IPFIX,BGP-LS, etc) |       v (NETCONF, PCEP, BGP, etc)
-                           +-------------------+
-                           |  Network Devices  |
-                           | (Routers, Switches|
-                           | Endpoints, etc.)  |
-                           +-------------------+
+          +-----------------------------------------------------------+
+          |                       External Systems                    |
+          +-----------------------------------------------------------+
+             ^                          ^
+             |  Northbound API          | Model Management API
+             |                          |
+             |                 +-------------------+
+             |                 |                   |
+             |                 |    Analysis       |
+             |    |----------->|      Layer        |------------|
+             |    |            |     (AI/ML)       |            |
+             |    |            +-------------------+            |
+             |    |                                             |
+             |    |                                             v
+         +-------------------+                       +-----------------+
+         |                   |                       |                 |
+         |  Data Collection  |                       |    Response     |
+         |      Layer        |<------|       |-------|      Layer      |
+         |                   |       |       |       |                 |
+         +-------------------+       |       |       +-----------------+
+                                     |       |
+                   Southbound API    |       | Southbound API
+        (NETCONF, IPFIX,BGP-LS, etc) |       v (NETCONF, PCEP, BGP, etc)
+                              +-------------------+
+                              |  Network Devices  |
+                              | (Routers, Switches|
+                              | Endpoints, etc.)  |
+                              +-------------------+
 
           Figure 7: Interfaces of network anomaly detection system
 
@@ -1499,16 +1567,16 @@ Table of Contents
       the components of the anomaly detection system:
 
       -  NETCONF/RESTCONF: For configuring and managing network devices
-         and retrieving operational data, as defined in [RFC6241] and
-         [RFC8040].
+         and retrieving operational data, as defined in RFC 6241 and RFC
+         8040.
 
       -  gRPC/HTTP2: For high-performance communication between the
-         analysis layer and other components, leveraging HTTP/2
-         [RFC7540]) for efficient data transfer.
+         analysis layer and other components, leveraging HTTP/2 (RFC
+         7540) for efficient data transfer.
 
       -  MQTT: For lightweight, publish-subscribe messaging between
          distributed components, particularly in IoT environments, as
-         specified in [RFC7252] (CoAP) or MQTT 5.0 (OASIS Standard).
+         specified in RFC 7252 (CoAP) or MQTT 5.0 (OASIS Standard).
 
       The choice of protocol should consider factors such as latency,
       bandwidth, and security requirements.
@@ -1520,17 +1588,17 @@ Table of Contents
       The following models are recommended:
 
       -  YANG Data Models: For representing network configuration and
-         state data in a structured format, as defined in [RFC7950] and
-         extended by [RFC8345] for network topologies.
+         state data in a structured format, as defined in RFC 7950 and
+         extended by RFC 8345 for network topologies.
 
       -  JSON/XML Schemas: For defining the format of data exchanged
-         between components via APIs, consistent with [RFC8259] (JSON)
-         and [RFC7303] (XML).
+         between components via APIs, consistent with RFC 8259 (JSON)
+         and RFC 7303 (XML).
 
       -  Feature Vectors: For representing the input data to AI models,
          which may include packet headers, flow statistics, and
          behavioral patterns.  These vectors should align with the IPFIX
-         Information Model [RFC7012] for flow data representation.
+         Information Model (RFC 7012) for flow data representation.
 
       These data models should be extensible to accommodate new types of
       network data and evolving AI techniques.
@@ -1541,16 +1609,17 @@ Table of Contents
       should align with existing IETF standards and working groups, such
       as:
 
-      -  NETMOD (Network Modeling): For leveraging YANG data models
-         [RFC7950], [RFC8345] and NETCONF/RESTCONF protocols [RFC8040].
+      -  NETMOD (Network Modeling): For leveraging YANG data models (RFC
+         7950, RFC 8345) and NETCONF/RESTCONF protocols (RFC 6241, RFC
+         8040).
 
       -  MILE (Managed Incident Lightweight Exchange, concluded): For
          standardizing the exchange of security incident information, as
-         outlined in [RFC8329].
+         outlined in RFC 8329.
 
       -  DOTS (DDoS Open Threat Signaling ,concluded): For coordinating
          responses to distributed denial-of-service attacks, as defined
-         in [RFC8811].
+         in RFC 8811.
 
       -  Awaiting to add more WGs, BGP-LS, PCE, etc.
 
@@ -1559,22 +1628,7 @@ Table of Contents
       contributes to the broader goal of network security and
       management.
 
-6.4.  Network Predictive Maintenance
-
-   More to be added.
-
-6.5.  Detection of Network Misconfiguration
-
-   More to be added.
-
-6.6.  Generate Node Configuration
-
-   Generate node config with certain customer requirement (e.g., certain
-   QOS, policy, ACL, tunnels, …)
-
-   More to be added.
-
-6.7.  Cognitive Search On Internal Operator Data
+6.4.  Cognitive Search On Internal Operator Data
 
    The operation of IP and optical networks comprises a wide range of
    management, monitoring and optimization tasks, including equipment
@@ -1630,36 +1684,35 @@ Table of Contents
           generates and answer in natural language that is finally
           delivered to the user.
 
-
-    |-----------|                                           |---------|
-    |           |<----------------Response------------------|         |
-    |  Network  |                                           |         |
-    |  Operator |                       |--------------|    |         |
-    |           |---Query-------------->|   Query +    |    |         |
-    |-----------|            |          |   Context +  |--->|   LLM   |
-                             |          |   Prompt     |    |         |
-                             |          |--------------|    |         |
-                             |                  ^           |---------|
-                             |                  |
-                             v                  |
-                  |---------------|        |----------|
-                  |   Embedding   | -----> |  Vector  |
-                  |     Model     |        |    DB    |
-                  |---------------|        |----------|
-                              ^
-                              |
-                              |
-             |----------------|------------------|
-             |                |                  |
-    |++++++++|++++++++++++++++|++++++++++++++++++|+++++++++++|
-    |        |                |                  |           |
-    |   |----------|    |----------------|    |----------|   |
-    |   | Network  |    |    Method of   |    |  Vendor  |   |
-    |   | Topology |    |  Procedure MOP |    |   docs   |   |
-    |   |----------|    |----------------|    |----------|   |
-    |                                                        |
-    |  Internal Operator documentation                       |
-    |++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+     |-----------|                                           |---------|
+     |           |<----------------Response------------------|         |
+     |  Network  |                                           |         |
+     |  Operator |                       |--------------|    |         |
+     |           |---Query-------------->|   Query +    |    |         |
+     |-----------|            |          |   Context +  |--->|   LLM   |
+                              |          |   Prompt     |    |         |
+                              |          |--------------|    |         |
+                              |                  ^           |---------|
+                              |                  |
+                              v                  |
+                   |---------------|        |----------|
+                   |   Embedding   | -----> |  Vector  |
+                   |     Model     |        |    DB    |
+                   |---------------|        |----------|
+                               ^
+                               |
+                               |
+              |----------------|------------------|
+              |                |                  |
+     |++++++++|++++++++++++++++|++++++++++++++++++|+++++++++++|
+     |        |                |                  |           |
+     |   |----------|    |----------------|    |----------|   |
+     |   | Network  |    |    Method of   |    |  Vendor  |   |
+     |   | Topology |    |  Procedure MOP |    |   docs   |   |
+     |   |----------|    |----------------|    |----------|   |
+     |                                                        |
+     |  Internal Operator documentation                       |
+     |++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 
    As previously mentioned, the documents stored in the Vector Database
    for this specific use case correspond to various types of Network
@@ -1669,31 +1722,7 @@ Table of Contents
    network infrastructure, Standard Operating Procedures, security
    documentation, incident reports, and more.
 
-   More to be added.
-
-6.8.  Network Operator Assistant
-
-   Operator-Assistant as a virtual-expert-network-engineer.
-
-   More to be added.
-
-6.9.  Gen-AI based Network Operational Insights
-
-   More to be added.
-
-6.10.  Network Traffic Prediction
-
-   Telefonica use-case: Traffic-prediction using AI
-
-   More to be added.
-
-6.11.  Multi-layer Use-case
-
-   Multi-layer aspect of above use-cases, e.g.,
-
-   More to be added.
-
-6.12.  Multi-layer Network Planning
+6.5.  Multi-layer Network Planning
 
    Several innovations have been developed at the IETF for multi-layer
    network (MLN) planning.  This activity is involves coordinating and
@@ -1736,7 +1765,7 @@ Table of Contents
       computing optimal traffic paths and dynamically adjusting them
       based on network conditions or demand.  Originally designed for
       deriving paths for MPLS, and GMPLS, Label Switched Paths (LSPs),
-      PCE delivers these computed routes to the LSP's head end via the
+      PCE delivers these computed routes to the LSP’s head end via the
       Path Computation Element Communication Protocol (PCEP).
 
       The PCE architecture [RFC4655] enables efficient path computation
@@ -1768,23 +1797,7 @@ Table of Contents
       relationships, such as the mapping between optical, ethernet, and
       IP layers, enabling a holistic approach to MLN planning.
 
-   *  Alignment with IETF
-
-      To be added.
-
-6.13.  Causality Discovery
-
-   Causality discovery: you want to know to be updated by Vincenzo.
-
-   More to be added.
-
-6.14.  Network Clean Up
-
-   Clean-up procedure in the network
-
-   More to be added.
-
-6.15.  Multi Agent Interworking
+6.6.  Multi Agent Interworking
 
    As briefly introduced in chapter 5, effectively deploying multiple AI
    agents for network management introduces significant interworking
@@ -1869,70 +1882,67 @@ Table of Contents
       stack (SDN controllers, observability function, assurance
       function, and others) is provided.
 
+          |------------|         (A)           |------------|
+          |  Agent #1  | <-------------------->|  Agent #N  |
+          |------------|                       |------------|
+                |   |                           |  ^      |
+                |   +------------------+    --- +  |      +--+
+                v                      |    |      |         |
+          |---------------|            v    V      |         V
+          |   P-PNC(s),   |      |--------------|  |      |------------|
+          |   O-PNC(s),   |      | Observability|  |  ... | Assurance  |
+          |   MDSC        |      |              |  |      |            |
+          |---------------|      |--------------|  |      |------------|
+                  ^                                |
+                  |                                v
+        +---------|------------------------------------------------+
+        |                                                          |
+        |                      IP/Optical Network                  |
+        |                                                          |
+        +----------------------------------------------------------+
 
-         |------------|         (A)           |------------|
-         |  Agent #1  | <-------------------->|  Agent #N  |
-         |------------|                       |------------|
-               |   |                           |  ^      |
-               |   +------------------+    --- +  |      +--+
-               v                      |    |      |         |
-         |---------------|            v    V      |         V
-         |   P-PNC(s),   |      |--------------|  |      |------------|
-         |   O-PNC(s),   |      | Observability|  |  ... | Assurance  |
-         |   MDSC        |      |              |  |      |            |
-         |---------------|      |--------------|  |      |------------|
-                 ^                                |
-                 |                                v
-       +---------|------------------------------------------------+
-       |                                                          |
-       |                      IP/Optical Network                  |
-       |                                                          |
-       +----------------------------------------------------------+
+      Legend:
+      (A) Inter Agent communication for coordination
 
-     Legend:
-     (A) Inter Agent communication for coordination
-
-                     Figure 8: Multi-agent architecture
+                   Figure 8: Multi-agent architecture
 
    Alternatively, a hierarchical solution can be foreseen, with an agent
    (H-Agent) specifically designed for coordinating agents, or an agent
    designated to play the role of H-Agent in addition to its duties, as
    shown in Figure 9:
 
-                           |------------|
-                           |  H-Agent   |
-                           |------------|
-                     (A)      |     |    (A)
-               +--------------+     +----------------+
-               |                                     |
-               V                                     V
-         |------------|                       |------------|
-         |  Agent #1  |                       |  Agent #N  |
-         |------------|                       |------------|
-               |   |                           |  ^      |
-               |   +------------------+    --- +  |      +--+
-               v                      |    |      |         |
-         |---------------|            v    V      |         V
-         |   P-PNC(s),   |      |--------------|  |      |------------|
-         |   O-PNC(s),   |      | Observability|  |  ... | Assurance  |
-         |   MDSC        |      |              |  |      |            |
-         |---------------|      |--------------|  |      |------------|
-                 ^                                |
-                 |                                v
-       +---------|------------------------------------------------+
-       |                                                          |
-       |                      IP/Optical Network                  |
-       |                                                          |
-       +----------------------------------------------------------+
+                            |------------|
+                            |  H-Agent   |
+                            |------------|
+                      (A)      |     |    (A)
+                +--------------+     +----------------+
+                |                                     |
+                V                                     V
+          |------------|                       |------------|
+          |  Agent #1  |                       |  Agent #N  |
+          |------------|                       |------------|
+                |   |                           |  ^      |
+                |   +------------------+    --- +  |      +--+
+                v                      |    |      |         |
+          |---------------|            v    V      |         V
+          |   P-PNC(s),   |      |--------------|  |      |------------|
+          |   O-PNC(s),   |      | Observability|  |  ... | Assurance  |
+          |   MDSC        |      |              |  |      |            |
+          |---------------|      |--------------|  |      |------------|
+                  ^                                |
+                  |                                v
+        +---------|------------------------------------------------+
+        |                                                          |
+        |                      IP/Optical Network                  |
+        |                                                          |
+        +----------------------------------------------------------+
 
-     Legend:
-     (A) H-Agent to Agent communication
+      Legend:
+      (A) H-Agent to Agent communication
 
-              Figure 9: Multi-agent hierarchical architecture
+            Figure 9: Multi-agent hierarchical architecture
 
-   More to be added.
-
-6.16.  Network Traffic Management
+6.7.  Network Traffic Management
 
    Flow placement, traffic engineering/steering along with network
    resource defragmentation are among important aspects of network
@@ -1949,9 +1959,9 @@ Table of Contents
    short-term approaches and longer-term views on employing AI to
    address traffic management.
 
-6.16.1.  Short term approaches
+6.7.1.  Short term approaches
 
-   In the short-term, AI models train on operator's network traffic
+   In the short-term, AI models train on operator’s network traffic
    patterns and employ a set of APIs to connect to network configuration
    equipment in order to add, remove, and modify configurations and
    perform different traffic management related tasks.  Model training
@@ -1989,35 +1999,35 @@ Table of Contents
       IETF/IRTF can certainly play a role in both of the above-mentioned
       cases.
 
-      +---------+     External Events
-      | Outside |----------------------------|   (A)+(B)
-      |  world  |                            |
-      +---------+                            |
-                                             |
-                                             V
-      +-----------+              +--------------------------+
-      |  Network  |..............|    Dataset Repository    |
-      +-----------+              |    ------------------    |
-                                 | Network monitoring data  |
-                                 |           +              |
-                                 | Topology changes         |
-                                 |           +              |
-                                 | Historical data from     |
-                                 | TE-DB, etc.              |
-                                 +--------------------------+
-                                              |
-                                              | (B)
-                                              |
-                                              V
-                                    +------------------+
-                                    |  AI model        |
-                                    |  under training  |
-                                    +------------------+
+         +---------+     External Events
+         | Outside |----------------------------|   (A)+(B)
+         |  world  |                            |
+         +---------+                            |
+                                                |
+                                                V
+         +-----------+              +--------------------------+
+         |  Network  |..............|    Dataset Repository    |
+         +-----------+              |    ------------------    |
+                                    | Network monitoring data  |
+                                    |           +              |
+                                    | Topology changes         |
+                                    |           +              |
+                                    | Historical data from     |
+                                    | TE-DB, etc.              |
+                                    +--------------------------+
+                                                 |
+                                                 | (B)
+                                                 |
+                                                 V
+                                       +------------------+
+                                       |  AI model        |
+                                       |  under training  |
+                                       +------------------+
 
-     Legend:
-     --- Potential IETF defined and standardized interface.
-     (A) Extracting and storing outside world events data.
-     (B) Important features for training model for traffic management
+        Legend:
+        --- Potential IETF defined and standardized interface.
+        (A) Extracting and storing outside world events data.
+        (B) Important features for training model for traffic management
 
         Figure 10: AI assisted traffic management: Offline training
 
@@ -2047,34 +2057,34 @@ Table of Contents
       important feature and implement the above mentioned required real-
       time data delivery and feature extraction.
 
-     +---------+     External Events
-     | Outside |-------------------------------------| (A)+(B)
-     |  world  |                                     |
-     +---------+                                     |
-                                                     |
-                                                     V
-                                               +------------+
-     +-----------+          (A) + (B)          |  AI model  |
-     |  Network  |---------------------------->|   under    |
-     +-----------+                             |  training  |
-                                               +------------+
-                   real-time stream of
-                   Network monitoring info
-                            +
-                   Topology changes
-                            +
-                   Historical data
-                   from TE-DB, etc.
+    +---------+     External Events
+    | Outside |-------------------------------------| (A)+(B)
+    |  world  |                                     |
+    +---------+                                     |
+                                                    |
+                                                    V
+                                              +------------+
+    +-----------+          (A) + (B)          |  AI model  |
+    |  Network  |---------------------------->|   under    |
+    +-----------+                             |  training  |
+                                              +------------+
+                  real-time stream of
+                  Network monitoring info
+                           +
+                  Topology changes
+                           +
+                  Historical data
+                  from TE-DB, etc.
 
 
-     Legend:
-     --- Potential IETF defined and standardized interface.
-     (A) Extracting and storing outside world events data.
-     (B) Important features for training model for traffic management
+    Legend:
+    --- Potential IETF defined and standardized interface.
+    (A) Extracting and storing outside world events data.
+    (B) Important features for training model for traffic management
 
-        Figure 11: AI assisted traffic management: On-line training
+       Figure 11: AI assisted traffic management: On-line training
 
-6.16.2.  Inference
+6.7.2.  Inference
 
    Inference phase for traffic management requires an interface to
    translate AI model's output to a set of network operation tasks and
@@ -2082,40 +2092,40 @@ Table of Contents
    existing protocols such as NETCONF can be employed to manage the
    network.
 
-   +---------+        External Events
-   | Outside |-------------------------------------| (A)+(B)
-   |  world  |                                     |
-   +---------+                                     |
-                                                   |
-                                                   V
-                                             +------------+
-   +-----------+          (A) + (B)          |  AI model  |
-   |  Network  |---------------------------->|     in     |
-   +-----------+                             |  operation |
-         ^                                   +------------+
-         .         real-time stream of             |
-         .         Network monitoring info         | (C)
-         .                  +                      V
-         .         Topology changes          +------------+
-         .                  +                | AI output  |
-         .         Data from TE-DB, etc.     | to network |
-         .                                   | config     |
-         .                                   | translator |
-         .                                   +------------+
-         .                                         .
-         . .........................................
-                      Configuration commands
+     +---------+        External Events
+     | Outside |-------------------------------------| (A)+(B)
+     |  world  |                                     |
+     +---------+                                     |
+                                                     |
+                                                     V
+                                               +------------+
+     +-----------+          (A) + (B)          |  AI model  |
+     |  Network  |---------------------------->|     in     |
+     +-----------+                             |  operation |
+           ^                                   +------------+
+           .         real-time stream of             |
+           .         Network monitoring info         | (C)
+           .                  +                      V
+           .         Topology changes          +------------+
+           .                  +                | AI output  |
+           .         Data from TE-DB, etc.     | to network |
+           .                                   | config     |
+           .                                   | translator |
+           .                                   +------------+
+           .                                         .
+           . .........................................
+                        Configuration commands
 
 
-     Legend:
-     --- Potential IETF defined and standardized interface.
-     (A) Extracting and storing outside world events data.
-     (B) Important features for training model for traffic management
-     (C) Standardized output of the AI model delivered for translation
+       Legend:
+       --- Potential IETF defined and standardized interface.
+       (A) Extracting and storing outside world events data.
+       (B) Important features for training model for traffic management
+       (C) Standardized output of the AI model delivered for translation
 
-            Figure 12: AI assisted traffic management: Inference
+           Figure 11: AI assisted traffic management: Inference
 
-6.16.3.  Longer term view
+6.7.3.  Longer term view
 
    Over time, the full integration of AI models and network elements
    will transform networks from their current state into agent-based or
@@ -2170,49 +2180,49 @@ Table of Contents
 
    The following figure depicts an example of an Agentic network.
 
-   +---------+                  (C) + (D)                +---------+
-   | Outside |-------------------------------------------| Network |
-   | world   |    |                  |             |     |         |
-   +---------+    |                  |             |     +---------+
-                  |                  |             |
-                  |                  |             |--------|
-                  |                  |                      |
-                  V                  V                      V
-           +------------+      +------------+          +------------+
-       |-->|  AI Agent  |  |-->|  AI Agent  |      |-->|  AI Agent  |
-       |   |------------|  |   +------------+ ...  |   +------------+
-       |   |            |  |   |            |      |   |            |
-       |   |   Node-1   |  |   |   Node-2   |      |   |   Node-n   |
-       |   +------------+  |   +------------+      |   +------------+
-       |                   |                       |
-       |                   |                       |
-       |-------------------------------------------|
-                          (A) + (B)
+      +---------+                  (C) + (D)                +---------+
+      | Outside |-------------------------------------------| Network |
+      | world   |    |                  |             |     |         |
+      +---------+    |                  |             |     +---------+
+                     |                  |             |
+                     |                  |             |--------|
+                     |                  |                      |
+                     V                  V                      V
+              +------------+      +------------+          +------------+
+          |-->|  AI Agent  |  |-->|  AI Agent  |      |-->|  AI Agent  |
+          |   |------------|  |   +------------+ ...  |   +------------+
+          |   |            |  |   |            |      |   |            |
+          |   |   Node-1   |  |   |   Node-2   |      |   |   Node-n   |
+          |   +------------+  |   +------------+      |   +------------+
+          |                   |                       |
+          |                   |                       |
+          |-------------------------------------------|
+                             (A) + (B)
 
-    Legend:
-     --- Potential IETF defined and standardized interfaces
-     (A) APIs/Interfaces/Protocols for distributing training
-         and knowledge sharing.
-     (B) APIs/Interfaces/Protocols for distributing agents'
-         decisions and inference results.
-     (C) APIs/Interfaces/Protocols for feeding regionally
-         observed traffic and network state info. to agents
-         for training and inference.
-     (D) APIs/Interfaces/Protocols for feeding regionally
-         observed external events info. to agents for
-         training and inference.
+       Legend:
+        --- Potential IETF defined and standardized interfaces
+        (A) APIs/Interfaces/Protocols for distributing training
+            and knowledge sharing.
+        (B) APIs/Interfaces/Protocols for distributing agents'
+            decisions and inference results.
+        (C) APIs/Interfaces/Protocols for feeding regionally
+            observed traffic and network state info. to agents
+            for training and inference.
+        (D) APIs/Interfaces/Protocols for feeding regionally
+            observed external events info. to agents for
+            training and inference.
 
-                  Figure 13: Distributed agentic networks
+                  Figure 12: Distributed agentic networks
 
    More to be added.
 
-6.17.  AI-Driven Resilience Testing
+6.8.  AI-Driven Resilience Testing
 
    This use case leverages AI to design and execute fault injection
    scenarios that test the resilience of IP/optical networks under
    simulated failure conditions.  By proactively introducing controlled
-   disruptions-such as packet drops, latency spikes, or optical signal
-   degradation-AI assesses the network's ability to detect, respond, and
+   disruptions—such as packet drops, latency spikes, or optical signal
+   degradation—AI assesses the network's ability to detect, respond, and
    recover from faults.  This approach enhances network robustness by
    identifying weaknesses and validating automated recovery mechanisms
    before real failures occur, addressing both single-layer (IP or
@@ -2222,7 +2232,7 @@ Table of Contents
    equipment outages), real-time telemetry (e.g., latency, BER), and
    external factors (e.g., weather events, traffic surges) to model
    probable failure points.  It then injects faults, monitors the
-   network's response, and refines recovery strategies, potentially in a
+   network’s response, and refines recovery strategies, potentially in a
    closed-loop manner.  For example, an AI model might predict a high-
    risk optical link based on trending attenuation, simulate a fiber
    cut, and evaluate whether IP-layer rerouting maintains SLAs.  If
@@ -2242,38 +2252,38 @@ Table of Contents
       existing IETF control-plane components, ensuring compatibility
       with multi-layer coordination frameworks like ACTN.
 
-                    |----------------------------|
-                    |      AI Fault              |
-                    |      Injection Engine      |
-                    |----------------------------|
-                    |      Fault Scenario        |
-                    |      Design & Analysis     |
-                    |----------------------------|
-                          ^                |
-                      (B) |                | (C)
-                          |                v
-              |-----------------------------------------|
-              |  packet controller (P-PNC),             |
-              |  optical controller (O-PNC),            |
-              |  and/or higher layer controllers (MDSC) |
-              |-----------------------------------------|
-                                  ^
-                             (A)  |
-                                  v
-                    |-----------------------------|
-                    |                             |
-                    |       IP/Optical Network    |
-                    |                             |
-                    |-----------------------------|
+                       |----------------------------|
+                       |      AI Fault              |
+                       |      Injection Engine      |
+                       |----------------------------|
+                       |      Fault Scenario        |
+                       |      Design & Analysis     |
+                       |----------------------------|
+                             ^                |
+                         (B) |                | (C)
+                             |                v
+                 |-----------------------------------------|
+                 |  packet controller (P-PNC),             |
+                 |  optical controller (O-PNC),            |
+                 |  and/or higher layer controllers (MDSC) |
+                 |-----------------------------------------|
+                                     ^
+                                (A)  |
+                                     v
+                       |-----------------------------|
+                       |                             |
+                       |       IP/Optical Network    |
+                       |                             |
+                       |-----------------------------|
 
-   Legend:
-     (A) Fault injection commands (e.g., disable link, drop packets,
-         degrade signal)
-     (B) Telemetry feedback (e.g., latency, packet loss, BER)
-     (C) Recovery actions (e.g., reroute traffic, adjust optical
-         parameters)
+      Legend:
+        (A) Fault injection commands (e.g., disable link, drop packets,
+            degrade signal)
+        (B) Telemetry feedback (e.g., latency, packet loss, BER)
+        (C) Recovery actions (e.g., reroute traffic, adjust optical
+            parameters)
 
-          Figure 14: Architecture for AI-Driven Resilience Testing
+          Figure 13: Architecture for AI-Driven Resilience Testing
 
    *  Interfaces and APIs
 
@@ -2322,7 +2332,7 @@ Table of Contents
       operator oversight via an AIOps-Assistant interface (similar to
       6.8).  Post-test analysis generates reports on resilience gaps,
       updates network policies (e.g., QoS, routing), and refines the AI
-      model's training dataset.  Closed-loop automation may execute
+      model’s training dataset.  Closed-loop automation may execute
       recovery actions autonomously, validated by subsequent tests.
 
    *  Alignment with IETF
@@ -2331,14 +2341,14 @@ Table of Contents
       groups.  The Network Management Research Group (NMRG) explores AI
       applications in networking, providing a foundation for fault
       injection methodologies.  The Traffic Engineering Architecture and
-      Signaling (TEAS) working group's work on resilience and path
+      Signaling (TEAS) working group’s work on resilience and path
       computation (e.g., RFC 8453 for ACTN) supports multi-layer
       testing.  Extensions to YANG (NETMOD), PCEP (PCE), and telemetry
       protocols (OPSAWG) could standardize fault injection and
       resilience assessment, fostering interoperability across vendor
       implementations.
 
-6.18.  Energy Efficiency Optimization
+6.9.  Energy Efficiency Optimization
 
    This use case employs AI to optimize energy consumption across IP/
    optical networks by dynamically adjusting network resources based on
@@ -2426,14 +2436,14 @@ Table of Contents
       network management, paralleling Section 6.17 standardization ties.
       The Operations and Management Area Working Group (OPSAWG) supports
       telemetry and efficiency metrics, while the Traffic Engineering
-      Architecture and Signaling (TEAS) working group's path
+      Architecture and Signaling (TEAS) working group’s path
       optimization work (e.g., RFC 8453 for ACTN) enables energy-
       efficient rerouting.  Extensions to YANG (NETMOD), PCEP (PCE), and
       telemetry standards (OPSAWG) could standardize energy
       optimization, leveraging the same frameworks proposed in
       Section 6.17.
 
-6.19.  AI-Driven Green Energy Optimization
+6.10.  AI-Driven Green Energy Optimization
 
    This use case leverages AI to optimize network and compute operations
    by prioritizing resources powered by green energy sources (e.g.,
@@ -2502,7 +2512,7 @@ Table of Contents
      (C) Configuration updates (e.g., shift VNFs, adjust network paths)
      NFVO: Network Function Virtualization Orchestrator
 
-     Figure 15: Architecture for AI-Driven Green Energy Optimization
+   Figure 14: Architecture for AI-Driven Green Energy Optimization
 
    *  Interfaces and APIs
 
@@ -2566,7 +2576,7 @@ Table of Contents
       could standardize this, leveraging Section 6.17 and Section 6.18
       frameworks.
 
-6.20.  AI-Driven Policy Enforcement and Compliance Auditing
+6.11.  AI-Driven Policy Enforcement and Compliance Auditing
 
    This use case leverages AI to automate the enforcement of network
    policies and auditing of compliance with regulatory standards and
@@ -2622,8 +2632,8 @@ Table of Contents
      (B) Telemetry feedback (e.g., configuration changes, security logs)
      (C) Compliance reports and alerts
 
-        Figure 16: Architecture for AI-Driven Policy Enforcement and
-                            Compliance Auditing
+     Figure 15: Architecture for AI-Driven Policy Enforcement and
+                         Compliance Auditing
 
    *  Interfaces and APIs
 
@@ -2675,7 +2685,7 @@ Table of Contents
       telemetry standards (OPSAWG) could standardize this use case,
       leveraging frameworks proposed in Section 6.17 and Section 6.18.
 
-6.21.  AI-Driven Network Slicing Optimization
+6.12.  AI-Driven Network Slicing Optimization
 
    This use case leverages AI to optimize the creation, management, and
    performance of network slices in 5G and beyond.  By dynamically
@@ -2706,38 +2716,38 @@ Table of Contents
       optimization recommendations to the NSMF, which implements changes
       via the NSSMFs.
 
-                    |------------------------------|
-                    |                              |
-                    |   AI-based Network Slicing   |
-                    |   Optimization Engine        |
-                    |                              |
-                    |------------------------------|
-                          ^                |
-                      (B) |                | (C)
-                          |                v
-                |---------------------------------------|
-                |     RAN, Core, and Transport NSSMF    |
-                |---------------------------------------|
-                                  ^
-                             (A)  |
-                                  v
-                |---------------------------------------|
-                |                                       |
-                |    Physical Network Infrastructure    |
-                |    (RAN, Core, Transport)             |
-                |                                       |
-                |---------------------------------------|
+                          |------------------------------|
+                          |                              |
+                          |   AI-based Network Slicing   |
+                          |   Optimization Engine        |
+                          |                              |
+                          |------------------------------|
+                                ^                |
+                            (B) |                | (C)
+                                |                v
+                      |---------------------------------------|
+                      |     RAN, Core, and Transport NSSMF    |
+                      |---------------------------------------|
+                                        ^
+                                   (A)  |
+                                        v
+                      |---------------------------------------|
+                      |                                       |
+                      |    Physical Network Infrastructure    |
+                      |    (RAN, Core, Transport)             |
+                      |                                       |
+                      |---------------------------------------|
 
-   Legend:
-      (A) Optimization commands (e.g., adjust slice resources,
-          reroute traffic)
-      (B) Telemetry feedback (e.g., slice performance,
-          resource utilization)
-      (C) SLA compliance reports and alerts
-      NSSMF: Network Slice Subnet Management Function
-      (RAN, Core, Transport)
+         Legend:
+            (A) Optimization commands (e.g., adjust slice resources,
+                reroute traffic)
+            (B) Telemetry feedback (e.g., slice performance,
+                resource utilization)
+            (C) SLA compliance reports and alerts
+            NSSMF: Network Slice Subnet Management Function
+            (RAN, Core, Transport)
 
-      Figure 17: Corrected Architecture for AI-Driven Network Slicing
+       Figure 16: orrected Architecture for AI-Driven Network Slicing
                                 Optimization
 
    *  Interfaces and APIs
@@ -2785,53 +2795,138 @@ Table of Contents
       efforts in network management and traffic engineering.  The
       Operations and Management Area Working Group (OPSAWG) supports
       telemetry for slice performance metrics, while the Traffic
-      Engineering Architecture and Signaling (TEAS) working group's work
+      Engineering Architecture and Signaling (TEAS) working group’s work
       on path optimization (e.g., RFC 8453 for ACTN) enables slice-aware
       routing.  Extensions to YANG (NETMOD), PCEP (PCE), and telemetry
       standards (OPSAWG) could standardize this use case, leveraging
       frameworks proposed in Section 6.17 and Section 6.18.
 
-6.22.  Other Use Cases
+7.  Agent Observability, Intervention, and Control
 
-   To be discussed and agreed.
+   The considerations in this section are cross-cutting: they apply to
+   several of the operational benefits and use cases described in this
+   document rather than constituting a single use case.  In particular,
+   closed-loop automation (Section 5.9), multi-agent interworking
+   (Section 5.13), human-on-the-loop collaboration (Section 5.14), and
+   the agentic workflows of the use cases in Section 6 all rely on
+   increasing levels of agent autonomy.  Because AI-native operations
+   may be non-deterministic, network management agents can misbehave or
+   deviate from expected behavior.  Static AI guardrails, operating at
+   the input/output or pre-action filter level, are insufficient for the
+   full operational lifecycle: they often cannot detect, interrupt, or
+   recover from unanticipated behaviors occurring at machine speed.
+
+   This section therefore addresses the continuous observability of
+   network management agent behavior, the ability of human operators to
+   intervene when an agent goes wrong (e.g., task suspension, rollback
+   to a last known safe state, or termination), and the control of what
+   an agent is permitted to do before and during action execution.  The
+   ICON effort is exploring the use cases, requirements, and solutions
+   in this space: [I-D.wnd-opsawg-icon-ps] analyzes the problem space
+   and the gaps in current approaches, and
+   [I-D.mcw-opsawg-icon-requirements] defines an architectural framework
+   (human oversight, an agent management plane, and an agent enforcement
+   plane) and the corresponding observability, control, and intervention
+   requirements.  The key challenges identified include:
+
+   *  Limited transparency in agent planning and decision-making.
+
+   *  Difficulty attributing accountability to a specific agent entity
+      or human.
+
+   *  Lack of a standardized way to benchmark network management agents.
+
+   *  Lack of human oversight of long-running autonomous workflows.
+
+   *  Lack of rollback and termination commands, and of a bidirectional
+      interaction channel between the human operator and the network
+      management agent.
+
+   The following aspects apply across the use cases identified above:
 
    *  Architecture
 
-   To be added.
+      Observability, evaluation, intervention, and control components
+      attach to the agents introduced in the use cases above (e.g., the
+      AINetOps assistant front-end and the network management agents of
+      Section 6), forming the agent management plane described in
+      [I-D.mcw-opsawg-icon-requirements].  Agent behavior is captured as
+      trajectory records: structured traces of the reasoning sequence,
+      actions, and observations an agent follows to reach its
+      conclusion.  A human oversight channel allows operators to monitor
+      these records, inject policy, and take corrective action.
 
    *  Interfaces and APIs
 
-   To be added.
+      Two interoperability interfaces are identified: a telemetry
+      interface carrying the traces, logs, and metrics that characterize
+      agent behavior and operational state, and a human-agent
+      interaction interface through which operators intervene in and
+      control agent operation.
 
    *  Protocols
 
-   To be added.
+      Telemetry protocol extensions are needed for agent behavior
+      observability.  Where possible, solutions should be built in a
+      modular way using existing IETF protocols (e.g., NETCONF [RFC6241]
+      or RESTCONF [RFC8040] for provisioning intervention and control
+      policies), with protocol choices made only after the functional
+      requirements have been agreed.  Coordination with the
+      OpenTelemetry community is also anticipated.
 
    *  Data Models
 
-   To be added.
+      A common schema and information model for agent observability is a
+      key gap: trace, log, and metric structures for agent behavior,
+      trajectory records supporting auditability and accountability, and
+      policy elements for intervention and for control.  Such models
+      would complement the AI agent audit log and governance parameters
+      proposed in [I-D.smith-opsawg-ai-network-governance].
+
+   *  Processes and Procedures
+
+      Human operators retain authority for monitoring, policy injection,
+      emergency interruption, and corrective actions, consistent with
+      the human-in-the-loop framework of [I-D.irtf-nmrg-llm-nm].
+      Evaluation processes use trajectory records to assess how an agent
+      solved a problem and whether it operated within its permitted
+      boundaries.
 
    *  Alignment with IETF
 
-   To be added.
+      This work aligns with the ICON effort ([I-D.wnd-opsawg-icon-ps],
+      [I-D.mcw-opsawg-icon-requirements]), discussed on the OPSAWG and
+      AINETOPS mailing lists, and with the AINETOPS activity described
+      in Section 1.2.  Agent discovery, trust and authorization, and
+      agent-to-agent communication are explicitly out of scope of ICON;
+      those aspects are addressed by the DAWN and AGENTPROTO activities
+      discussed in Section 5.13.
 
-7.  Security Considerations
+8.  Security Considerations
 
-   To be discussed in future versions of this document.
+   This document describes use cases and does not define a protocol or
+   data model.  However, the network management agents it describes act
+   on production networks, and their behavior may be non-deterministic.
+   The principal security considerations are therefore those discussed
+   in Section 7: an agent may be manipulated through its inputs (e.g.,
+   prompt injection), may exceed its intended authorization scope, or
+   may take actions whose effects are difficult to attribute or reverse.
+   Mitigations include least-privilege authorization of agents, human
+   approval of high-risk actions, tamper-evident trajectory records to
+   support audit and accountability, and the ability to suspend, roll
+   back, or terminate an agent's actions.  Security considerations for
+   the observability, control, and intervention mechanisms themselves
+   are discussed in [I-D.mcw-opsawg-icon-requirements].  Future versions
+   of this document will expand this section as the use cases mature.
 
-8.  References
+9.  References
 
-8.1.  Normative References
+9.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
-
-   [RFC4655]  Farrel, A., Vasseur, J.-P., and J. Ash, "A Path
-              Computation Element (PCE)-Based Architecture", RFC 4655,
-              DOI 10.17487/RFC4655, August 2006,
-              <https://www.rfc-editor.org/rfc/rfc4655>.
 
    [RFC5557]  Lee, Y., Le Roux, JL., King, D., and E. Oki, "Path
               Computation Element Communication Protocol (PCEP)
@@ -2839,89 +2934,11 @@ Table of Contents
               Concurrent Optimization", RFC 5557, DOI 10.17487/RFC5557,
               July 2009, <https://www.rfc-editor.org/rfc/rfc5557>.
 
-   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
-              and A. Bierman, Ed., "Network Configuration Protocol
-              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
-              <https://www.rfc-editor.org/rfc/rfc6241>.
-
-   [RFC6805]  King, D., Ed. and A. Farrel, Ed., "The Application of the
-              Path Computation Element Architecture to the Determination
-              of a Sequence of Domains in MPLS and GMPLS", RFC 6805,
-              DOI 10.17487/RFC6805, November 2012,
-              <https://www.rfc-editor.org/rfc/rfc6805>.
-
-   [RFC7012]  Claise, B., Ed. and B. Trammell, Ed., "Information Model
-              for IP Flow Information Export (IPFIX)", RFC 7012,
-              DOI 10.17487/RFC7012, September 2013,
-              <https://www.rfc-editor.org/rfc/rfc7012>.
-
-   [RFC7252]  Shelby, Z., Hartke, K., and C. Bormann, "The Constrained
-              Application Protocol (CoAP)", RFC 7252,
-              DOI 10.17487/RFC7252, June 2014,
-              <https://www.rfc-editor.org/rfc/rfc7252>.
-
-   [RFC7303]  Thompson, H. and C. Lilley, "XML Media Types", RFC 7303,
-              DOI 10.17487/RFC7303, July 2014,
-              <https://www.rfc-editor.org/rfc/rfc7303>.
-
-   [RFC7540]  Belshe, M., Peon, R., and M. Thomson, Ed., "Hypertext
-              Transfer Protocol Version 2 (HTTP/2)", RFC 7540,
-              DOI 10.17487/RFC7540, May 2015,
-              <https://www.rfc-editor.org/rfc/rfc7540>.
-
-   [RFC7950]  Bjorklund, M., Ed., "The YANG 1.1 Data Modeling Language",
-              RFC 7950, DOI 10.17487/RFC7950, August 2016,
-              <https://www.rfc-editor.org/rfc/rfc7950>.
-
-   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
-              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
-              <https://www.rfc-editor.org/rfc/rfc8040>.
-
-   [RFC8051]  Zhang, X., Ed. and I. Minei, Ed., "Applicability of a
-              Stateful Path Computation Element (PCE)", RFC 8051,
-              DOI 10.17487/RFC8051, January 2017,
-              <https://www.rfc-editor.org/rfc/rfc8051>.
-
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-   [RFC8231]  Crabbe, E., Minei, I., Medved, J., and R. Varga, "Path
-              Computation Element Communication Protocol (PCEP)
-              Extensions for Stateful PCE", RFC 8231,
-              DOI 10.17487/RFC8231, September 2017,
-              <https://www.rfc-editor.org/rfc/rfc8231>.
-
-   [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
-              Interchange Format", STD 90, RFC 8259,
-              DOI 10.17487/RFC8259, December 2017,
-              <https://www.rfc-editor.org/rfc/rfc8259>.
-
-   [RFC8329]  Lopez, D., Lopez, E., Dunbar, L., Strassner, J., and R.
-              Kumar, "Framework for Interface to Network Security
-              Functions", RFC 8329, DOI 10.17487/RFC8329, February 2018,
-              <https://www.rfc-editor.org/rfc/rfc8329>.
-
-   [RFC8345]  Clemm, A., Medved, J., Varga, R., Bahadur, N.,
-              Ananthakrishnan, H., and X. Liu, "A YANG Data Model for
-              Network Topologies", RFC 8345, DOI 10.17487/RFC8345, March
-              2018, <https://www.rfc-editor.org/rfc/rfc8345>.
-
-   [RFC8446]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
-              Version 1.3", RFC 8446, DOI 10.17487/RFC8446, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8446>.
-
-   [RFC8453]  Ceccarelli, D., Ed. and Y. Lee, Ed., "Framework for
-              Abstraction and Control of TE Networks (ACTN)", RFC 8453,
-              DOI 10.17487/RFC8453, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8453>.
-
-   [RFC8811]  Mortensen, A., Ed., Reddy.K, T., Ed., Andreasen, F.,
-              Teague, N., and R. Compton, "DDoS Open Threat Signaling
-              (DOTS) Architecture", RFC 8811, DOI 10.17487/RFC8811,
-              August 2020, <https://www.rfc-editor.org/rfc/rfc8811>.
-
-8.2.  Informative References
+9.2.  Informative References
 
    [I-D.carpenter-anima-grasp-rendezvous]
               Carpenter, B. E., "Using GRASP as an Agent Rendezvous
@@ -2957,8 +2974,9 @@ Table of Contents
               and S. Schneider, "Research Challenges in Coupling
               Artificial Intelligence and Network Management", Work in
               Progress, Internet-Draft, draft-irtf-nmrg-ai-challenges-
-              06, 6 July 2026, <https://datatracker.ietf.org/doc/html/
-              draft-irtf-nmrg-ai-challenges-06>.
+              07, 19 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-irtf-nmrg-ai-
+              challenges-07>.
 
    [I-D.irtf-nmrg-llm-nm]
               Cui, Y., Xing, M., and L. Zhang, "A Framework for LLM-
@@ -2966,6 +2984,15 @@ Table of Contents
               in Progress, Internet-Draft, draft-irtf-nmrg-llm-nm-00, 13
               March 2025, <https://datatracker.ietf.org/doc/html/draft-
               irtf-nmrg-llm-nm-00>.
+
+   [I-D.mcw-opsawg-icon-requirements]
+              Wu, Q., Ceccarelli, D., Contreras, L. M., King, D.,
+              Fioccola, G., and C. Zhou, "Architecture and Requirements
+              for Autonomous Agent Observability, Control and
+              Intervention", Work in Progress, Internet-Draft, draft-
+              mcw-opsawg-icon-requirements-04, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-mcw-opsawg-
+              icon-requirements-04>.
 
    [I-D.smith-opsawg-ai-network-governance]
               Smith, A. and N. Pai, "Governance Framework for AI-
@@ -2975,31 +3002,38 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-smith-opsawg-
               ai-network-governance-01>.
 
+   [I-D.wnd-opsawg-icon-ps]
+              Wu, Q., Ceccarelli, D., Li, Z., Contreras, L. M., and D.
+              King, "Problem Statement for Autonomous Agent
+              Observability, Intervention and Control (I&C) in Multi-
+              Agent Autonomous Networks", Work in Progress, Internet-
+              Draft, draft-wnd-opsawg-icon-ps-02, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-
+              icon-ps-02>.
+
    [I-D.zeng-opsawg-applicability-mcp-a2a]
-              Zeng, G., Mao, J., Liu, B., Geng, N., Shang, X., Gao, Q.,
-              and Z. Li, "When NETCONF Is Not Enough: Applicability of
-              MCP and A2A for Advanced Network Management Scenarios",
-              Work in Progress, Internet-Draft, draft-zeng-opsawg-
-              applicability-mcp-a2a-00, 2 November 2025,
-              <https://datatracker.ietf.org/doc/html/draft-zeng-opsawg-
-              applicability-mcp-a2a-00>.
+              Zeng, G., Mao, J., and B. Liu, "When NETCONF Is Not
+              Enough: Applicability of MCP and A2A for Advanced Network
+              Management Scenarios", Work in Progress, Internet-Draft,
+              draft-zeng-opsawg-applicability-mcp-a2a-01, 14 October
+              2026, <https://datatracker.ietf.org/doc/html/draft-zeng-
+              opsawg-applicability-mcp-a2a-01>.
 
    [I-D.zeng-opsawg-llm-netconf-gap]
-              Zeng, G., Mao, J., Liu, B., Geng, N., Shang, X., Gao, Q.,
-              and Z. Li, "Gap Analysis of Network Configuration
-              Protocols in LLM-Driven Intent-Based Networking", Work in
-              Progress, Internet-Draft, draft-zeng-opsawg-llm-netconf-
-              gap-00, 2 November 2025,
+              Zeng, G., Mao, J., and B. Liu, "Gap Analysis of Network
+              Configuration Protocols in LLM-Driven Intent-Based
+              Networking", Work in Progress, Internet-Draft, draft-zeng-
+              opsawg-llm-netconf-gap-01, 14 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-zeng-opsawg-
-              llm-netconf-gap-00>.
+              llm-netconf-gap-01>.
 
    [I-D.zhao-nmop-network-management-agent]
               XingZhao, Wang, M., Wu, B., Ceccarelli, D., Zheng, H., and
               J. Zhou, "AI based Network Management Agent(NMA): Concepts
               and Architecture", Work in Progress, Internet-Draft,
-              draft-zhao-nmop-network-management-agent-05, 5 July 2026,
-              <https://datatracker.ietf.org/doc/html/draft-zhao-nmop-
-              network-management-agent-05>.
+              draft-zhao-nmop-network-management-agent-06, 2 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-zhao-
+              nmop-network-management-agent-06>.
 
    [I-D.zhao-nmop-nma-a2u-yang]
               XingZhao, Wang, M., Ceccarelli, D., and Y. Xu, "Framework
@@ -3020,6 +3054,15 @@ Table of Contents
               Management Agent", 2026, <https://github.com/billwuqin/
               Agent-Observability-Intervention-Control>.
 
+   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
+              and A. Bierman, Ed., "Network Configuration Protocol
+              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
+              <https://www.rfc-editor.org/rfc/rfc6241>.
+
+   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
+              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
+              <https://www.rfc-editor.org/rfc/rfc8040>.
+
    [RFC8990]  Bormann, C., Carpenter, B., Ed., and B. Liu, Ed., "GeneRic
               Autonomic Signaling Protocol (GRASP)", RFC 8990,
               DOI 10.17487/RFC8990, May 2021,
@@ -3032,7 +3075,8 @@ Appendix A.  IANA Considerations
 Acknowledgments
 
    This work has benefited from several discussions at the IETF and the
-   AI4NETWORK Side Meetings.
+   AI4NETWORK and AINETOPS side meetings.  The authors thank Thorsten
+   Dahm for his review of an early version of this document.
 
 Contributors
 
@@ -3041,7 +3085,7 @@ Contributors
    Email: dceccare@cisco.com
 
 
-   Arashmid Aakhavain
+   Arashmid Akhavain
    Huawei
    Email: arashmid.akhavain@huawei.com
 
@@ -3071,6 +3115,26 @@ Contributors
    Email: ali.tizghadam@telus.com
 
 
+   Cheng Li
+   Huawei
+   Email: c.l@huawei.com
+
+
+   Changhua Pei
+   CNIC
+   Email: chpei@cnic.cn
+
+
+   Wenxiang Lv
+   China Unicom
+   Email: lvwx28@chinaunicom.cn
+
+
+   Zhengqiang Li
+   CMCC
+   Email: lizhenqiang@chinamobile.com
+
+
 Authors' Addresses
 
    Reza Rokui
@@ -3081,11 +3145,6 @@ Authors' Addresses
    Daniel King
    Lancaster University
    Email: d.king@lancaster.ac.uk
-
-
-   Cheng Li
-   Huawei
-   Email: c.l@huawei.com
 
 
    Qin Wu
