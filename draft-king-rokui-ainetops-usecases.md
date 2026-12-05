@@ -208,7 +208,7 @@ in this document.
    analyzes the gaps in existing observability, guardrail, and
    intervention approaches, and {{?I-D.mcw-opsawg-icon-requirements}}
    defines an architectural framework and requirements for agent
-   observability, control, and intervention. 
+   observability, control, and intervention.
 
    Discussion of the integration of AI/ML into network operations using
    IETF technologies takes place on the AINETOPS non-working-group
