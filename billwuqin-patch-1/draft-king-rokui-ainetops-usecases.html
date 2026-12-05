@@ -1344,33 +1344,30 @@ protocols to support AINetOps-driven network management.<a href="#section-abstra
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-agent-observability-interve" class="internal xref">Agent Observability, Intervention, and Control</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-references" class="internal xref">References</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
 </li>
             </ul>
 </li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1486,9 +1483,7 @@ deployment experience.<a href="#section-1.2-4.6.1" class="pilcrow">¶</a></p>
    analyzes the gaps in existing observability, guardrail, and
    intervention approaches, and <span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span>
    defines an architectural framework and requirements for agent
-   observability, control, and intervention.  <a href="#icon-sec" class="auto internal xref">Section 7</a> discusses
-   these considerations as they apply across the use cases in this
-   document, and the use cases in <a href="#use-cases" class="auto internal xref">Section 6</a> illustrate them.<a href="#section-1.2-5" class="pilcrow">¶</a></p>
+   observability, control, and intervention.<a href="#section-1.2-5" class="pilcrow">¶</a></p>
 <p id="section-1.2-6">Discussion of the integration of AI/ML into network operations using
    IETF technologies takes place on the AINETOPS non-working-group
    mailing list (ainetops@ietf.org).<a href="#section-1.2-6" class="pilcrow">¶</a></p>
@@ -1620,54 +1615,32 @@ it.<a href="#section-2-3.9.1.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.10">
           <span class="break"></span><dl class="dlParallel" id="section-2-3.10.1">
-            <dt id="section-2-3.10.1.1">AI Guardrail:</dt>
+            <dt id="section-2-3.10.1.1">Closed-Loop Optimization:</dt>
             <dd style="margin-left: 1.5em" id="section-2-3.10.1.2">
-              <p id="section-2-3.10.1.2.1">A mechanism that constrains the inputs, outputs, or actions of an agent
-to an operator-defined safe envelope; see <span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span> for a
-discussion of guardrails and their limitations.<a href="#section-2-3.10.1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-2-3.10.1.2.1">Automated feedback-driven processes for continuously improving network
+performance and reliability.<a href="#section-2-3.10.1.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
 </li>
         <li class="normal" id="section-2-3.11">
           <span class="break"></span><dl class="dlParallel" id="section-2-3.11.1">
-            <dt id="section-2-3.11.1.1">Trajectory Record:</dt>
+            <dt id="section-2-3.11.1.1">Multi-Layer Optimization:</dt>
             <dd style="margin-left: 1.5em" id="section-2-3.11.1.2">
-              <p id="section-2-3.11.1.2.1">A structured trace of the reasoning steps, tool invocations, actions, and
-observations that an agent follows to reach its conclusion, used for
-observability, evaluation, and accountability.<a href="#section-2-3.11.1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-2-3.11.1.2.1">Addressing cross-layer dependencies and optimizing
+resources across different network layers, such as IP and optical layers.<a href="#section-2-3.11.1.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
 </li>
         <li class="normal" id="section-2-3.12">
-          <span class="break"></span><dl class="dlParallel" id="section-2-3.12.1">
-            <dt id="section-2-3.12.1.1">Closed-Loop Optimization:</dt>
-            <dd style="margin-left: 1.5em" id="section-2-3.12.1.2">
-              <p id="section-2-3.12.1.2.1">Automated feedback-driven processes for continuously improving network
-performance and reliability.<a href="#section-2-3.12.1.2.1" class="pilcrow">¶</a></p>
-</dd>
-          <dd class="break"></dd>
-</dl>
+          <p id="section-2-3.12.1">P-PNC: Packet Provisioning Network Controllers<a href="#section-2-3.12.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.13">
-          <span class="break"></span><dl class="dlParallel" id="section-2-3.13.1">
-            <dt id="section-2-3.13.1.1">Multi-Layer Optimization:</dt>
-            <dd style="margin-left: 1.5em" id="section-2-3.13.1.2">
-              <p id="section-2-3.13.1.2.1">Addressing cross-layer dependencies and optimizing
-resources across different network layers, such as IP and optical layers.<a href="#section-2-3.13.1.2.1" class="pilcrow">¶</a></p>
-</dd>
-          <dd class="break"></dd>
-</dl>
+          <p id="section-2-3.13.1">O-PNC: Optical Provisioning Network Controllers<a href="#section-2-3.13.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-3.14">
-          <p id="section-2-3.14.1">P-PNC: Packet Provisioning Network Controllers<a href="#section-2-3.14.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-2-3.15">
-          <p id="section-2-3.15.1">O-PNC: Optical Provisioning Network Controllers<a href="#section-2-3.15.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-2-3.16">
-          <p id="section-2-3.16.1">MDSC: Multi-Domain Service Coordinator<a href="#section-2-3.16.1" class="pilcrow">¶</a></p>
+          <p id="section-2-3.14.1">MDSC: Multi-Domain Service Coordinator<a href="#section-2-3.14.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -2622,8 +2595,6 @@ assistant on agent performance or misbehavior (e.g.,
 incorrect configuration suggestions) to drive continuous improvement.<a href="#section-5.14-5.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.14-6">The observability, intervention, and control mechanisms that make human
-oversight possible are discussed in <a href="#icon-sec" class="auto internal xref">Section 7</a>.<a href="#section-5.14-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3284,7 +3255,7 @@ delivered to the user.<a href="#section-6.4-5.1.3.3.1" class="pilcrow">¶</a></p
             <p id="section-6.5-5.1.1">Architecture<a href="#section-6.5-5.1.1" class="pilcrow">¶</a></p>
 <p id="section-6.5-5.1.2">
 The Abstraction and Control of Traffic Engineered Networks (ACTN)
-ACTN [RFC8453] architecture provides a framework for virtualized
+ACTN <span>[<a href="#RFC8453" class="cite xref">RFC8453</a>]</span> architecture provides a framework for virtualized
 network resource control and abstraction, enabling efficient
 multi-layer coordination between packet and optical networks.  It
 defines key functional components like the Multi-Domain
@@ -3302,12 +3273,12 @@ deriving paths for MPLS, and GMPLS, Label Switched Paths (LSPs),
 PCE delivers these computed routes to the LSP’s head end via the
 Path Computation Element Communication Protocol (PCEP).<a href="#section-6.5-5.2.2" class="pilcrow">¶</a></p>
 <p id="section-6.5-5.2.3">
-The PCE architecture [RFC4655] enables efficient path computation
+The PCE architecture <span>[<a href="#RFC4655" class="cite xref">RFC4655</a>]</span> enables efficient path computation
 for traffic-engineered networks by offloading complex calculations
-to a dedicated entity.  Stateful PCE [RFC8051] and [RFC8231]
+to a dedicated entity.  Stateful PCE <span>[<a href="#RFC8051" class="cite xref">RFC8051</a>]</span> and <span>[<a href="#RFC8231" class="cite xref">RFC8231</a>]</span>
 extends the PCE framework by maintaining real-time network state
 awareness, allowing dynamic path optimization across layers.  The
-Hierarchical PCE (H-PCE) [RFC6805] architecture supports multi-
+Hierarchical PCE (H-PCE) <span>[<a href="#RFC6805" class="cite xref">RFC6805</a>]</span> architecture supports multi-
 layer and multi-domain path computation by allowing collaboration
 between multiple PCEs.<a href="#section-6.5-5.2.3" class="pilcrow">¶</a></p>
 </li>
@@ -4510,155 +4481,24 @@ frameworks proposed in Section 6.17 and Section 6.18.<a href="#section-6.12-5.5.
 </div>
 </section>
 </div>
-<div id="icon-sec">
-<section id="section-7">
-      <h2 id="name-agent-observability-interve">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-agent-observability-interve" class="section-name selfRef">Agent Observability, Intervention, and Control</a>
-      </h2>
-<p id="section-7-1">The considerations in this section are cross-cutting: they apply to
-   several of the operational benefits and use cases described in this
-   document rather than constituting a single use case.  In particular,
-   closed-loop automation (<a href="#closed-loop" class="auto internal xref">Section 5.9</a>), multi-agent interworking
-   (<a href="#multi-agent" class="auto internal xref">Section 5.13</a>), human-on-the-loop collaboration
-   (<a href="#human-on-the-loop" class="auto internal xref">Section 5.14</a>), and the agentic workflows of the use cases in
-   <a href="#use-cases" class="auto internal xref">Section 6</a> all rely on increasing levels of agent autonomy.
-   Because AI-native operations may be non-deterministic, network
-   management agents can misbehave or deviate from expected behavior.
-   Static AI guardrails, operating at the input/output or pre-action
-   filter level, are insufficient for the full operational lifecycle:
-   they often cannot detect, interrupt, or recover from unanticipated
-   behaviors occurring at machine speed.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">This section therefore addresses the continuous observability of
-   network management agent behavior, the ability of human operators to
-   intervene when an agent goes wrong (e.g., task suspension, rollback
-   to a last known safe state, or termination), and the control of what
-   an agent is permitted to do before and during action execution.  The
-   ICON effort is exploring the use cases, requirements, and
-   solutions in this space: <span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span> analyzes the
-   problem space and the gaps in current approaches, and
-   <span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span> defines an architectural framework
-   (human oversight, an agent management plane, and an agent enforcement
-   plane) and the corresponding observability, control, and intervention
-   requirements.  The key challenges identified include:<a href="#section-7-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7-3.1">
-          <p id="section-7-3.1.1">Limited transparency in agent planning and decision-making.<a href="#section-7-3.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-3.2">
-          <p id="section-7-3.2.1">Difficulty attributing accountability to a specific agent entity
-or human.<a href="#section-7-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-3.3">
-          <p id="section-7-3.3.1">Lack of a standardized way to benchmark network management agents.<a href="#section-7-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-3.4">
-          <p id="section-7-3.4.1">Lack of human oversight of long-running autonomous workflows.<a href="#section-7-3.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-3.5">
-          <p id="section-7-3.5.1">Lack of rollback and termination commands, and of a bidirectional
-interaction channel between the human operator and the network
-management agent.<a href="#section-7-3.5.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="section-7-4">The following aspects apply across the use cases identified above:<a href="#section-7-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7-5.1">
-          <p id="section-7-5.1.1">Architecture<a href="#section-7-5.1.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.1.2">
-Observability, evaluation, intervention, and control components
-attach to the agents introduced in the use cases above (e.g., the
-AINetOps assistant front-end and the network management agents of
-<a href="#use-cases" class="auto internal xref">Section 6</a>), forming the agent management plane described in
-<span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span>.  Agent behavior is captured as trajectory records:
-structured traces of the reasoning sequence, actions, and
-observations an agent follows to reach its conclusion.  A human
-oversight channel allows operators to monitor these records,
-inject policy, and take corrective action.<a href="#section-7-5.1.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-5.2">
-          <p id="section-7-5.2.1">Interfaces and APIs<a href="#section-7-5.2.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.2.2">
-Two interoperability interfaces are identified: a telemetry
-interface carrying the traces, logs, and metrics that characterize
-agent behavior and operational state, and a human-agent
-interaction interface through which operators intervene in and
-control agent operation.<a href="#section-7-5.2.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-5.3">
-          <p id="section-7-5.3.1">Protocols<a href="#section-7-5.3.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.3.2">
-Telemetry protocol extensions are needed for agent behavior
-observability.  Where possible, solutions should be built in a
-modular way using existing IETF protocols (e.g., NETCONF <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>
-or RESTCONF <span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span> for provisioning intervention and control
-policies), with protocol choices made only after the functional
-requirements have been agreed.  Coordination with the
-OpenTelemetry community is also anticipated.<a href="#section-7-5.3.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-5.4">
-          <p id="section-7-5.4.1">Data Models<a href="#section-7-5.4.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.4.2">
-A common schema and information model for agent observability is a
-key gap: trace, log, and metric structures for agent behavior,
-trajectory records supporting auditability and accountability, and
-policy elements for intervention and for control.  Such models
-would complement the AI agent audit log and governance parameters
-proposed in <span>[<a href="#I-D.smith-opsawg-ai-network-governance" class="cite xref">I-D.smith-opsawg-ai-network-governance</a>]</span>.<a href="#section-7-5.4.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-5.5">
-          <p id="section-7-5.5.1">Processes and Procedures<a href="#section-7-5.5.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.5.2">
-Human operators retain authority for monitoring, policy injection,
-emergency interruption, and corrective actions, consistent with
-the human-in-the-loop framework of <span>[<a href="#I-D.irtf-nmrg-llm-nm" class="cite xref">I-D.irtf-nmrg-llm-nm</a>]</span>.
-Evaluation processes use trajectory records to assess how an agent
-solved a problem and whether it operated within its permitted
-boundaries.<a href="#section-7-5.5.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-7-5.6">
-          <p id="section-7-5.6.1">Alignment with IETF<a href="#section-7-5.6.1" class="pilcrow">¶</a></p>
-<p id="section-7-5.6.2">
-This work aligns with the ICON effort (<span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span>,
-<span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span>), discussed on the OPSAWG and
-AINETOPS mailing lists, and with the AINETOPS activity described in
-<a href="#prior-work" class="auto internal xref">Section 1.2</a>.  Agent discovery, trust and
-authorization, and agent-to-agent communication are explicitly out
-of scope of ICON; those aspects are addressed by the DAWN and
-AGENTPROTO activities discussed in <a href="#multi-agent" class="auto internal xref">Section 5.13</a>.<a href="#section-7-5.6.2" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-</section>
-</div>
 <div id="security-considerations">
-<section id="section-8">
+<section id="section-7">
       <h2 id="name-security-considerations">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-8-1">This document describes use cases and does not define a protocol or data
-model. However, the network management agents it describes act on
-production networks, and their behavior may be non-deterministic. The
-principal security considerations are therefore those discussed in
-<a href="#icon-sec" class="auto internal xref">Section 7</a>: an agent may be manipulated through its inputs (e.g., prompt
-injection), may exceed its intended authorization scope, or may take
-actions whose effects are difficult to attribute or reverse. Mitigations
-include least-privilege authorization of agents, human approval of
-high-risk actions, tamper-evident trajectory records to support audit and
-accountability, and the ability to suspend, roll back, or terminate an
-agent's actions. Security considerations for the observability, control,
-and intervention mechanisms themselves are discussed in
-<span>[<a href="#I-D.mcw-opsawg-icon-requirements" class="cite xref">I-D.mcw-opsawg-icon-requirements</a>]</span>. Future versions of this document
-will expand this section as the use cases mature.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">This document describes use cases and does not define a protocol or data
+model.<a href="#section-7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
-<section id="section-9">
+<section id="section-8">
       <h2 id="name-references">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-9.1">
+<section id="section-8.1">
         <h3 id="name-normative-references">
-<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="RFC2119">[RFC2119]</dt>
@@ -4677,9 +4517,9 @@ will expand this section as the use cases mature.<a href="#section-8-1" class="p
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-9.2">
+<section id="section-8.2">
         <h3 id="name-informative-references">
-<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="I-D.carpenter-anima-grasp-rendezvous">[I-D.carpenter-anima-grasp-rendezvous]</dt>
@@ -4742,13 +4582,25 @@ will expand this section as the use cases mature.<a href="#section-8-1" class="p
         <dd>
 <span class="refTitle">"Observability, Intervention and Control of Network Management Agent"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://github.com/billwuqin/Agent-Observability-Intervention-Control">https://github.com/billwuqin/Agent-Observability-Intervention-Control</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC6241">[RFC6241]</dt>
+<dt id="RFC4655">[RFC4655]</dt>
         <dd>
-<span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
+<span class="refAuthor">Farrel, A.</span>, <span class="refAuthor">Vasseur, J.-P.</span>, and <span class="refAuthor">J. Ash</span>, <span class="refTitle">"A Path Computation Element (PCE)-Based Architecture"</span>, <span class="seriesInfo">RFC 4655</span>, <span class="seriesInfo">DOI 10.17487/RFC4655</span>, <time datetime="2006-08" class="refDate">August 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4655">https://www.rfc-editor.org/rfc/rfc4655</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC8040">[RFC8040]</dt>
+<dt id="RFC6805">[RFC6805]</dt>
         <dd>
-<span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Bjorklund, M.</span>, and <span class="refAuthor">K. Watsen</span>, <span class="refTitle">"RESTCONF Protocol"</span>, <span class="seriesInfo">RFC 8040</span>, <span class="seriesInfo">DOI 10.17487/RFC8040</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8040">https://www.rfc-editor.org/rfc/rfc8040</a>&gt;</span>. </dd>
+<span class="refAuthor">King, D., Ed.</span> and <span class="refAuthor">A. Farrel, Ed.</span>, <span class="refTitle">"The Application of the Path Computation Element Architecture to the Determination of a Sequence of Domains in MPLS and GMPLS"</span>, <span class="seriesInfo">RFC 6805</span>, <span class="seriesInfo">DOI 10.17487/RFC6805</span>, <time datetime="2012-11" class="refDate">November 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6805">https://www.rfc-editor.org/rfc/rfc6805</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8051">[RFC8051]</dt>
+        <dd>
+<span class="refAuthor">Zhang, X., Ed.</span> and <span class="refAuthor">I. Minei, Ed.</span>, <span class="refTitle">"Applicability of a Stateful Path Computation Element (PCE)"</span>, <span class="seriesInfo">RFC 8051</span>, <span class="seriesInfo">DOI 10.17487/RFC8051</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8051">https://www.rfc-editor.org/rfc/rfc8051</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8231">[RFC8231]</dt>
+        <dd>
+<span class="refAuthor">Crabbe, E.</span>, <span class="refAuthor">Minei, I.</span>, <span class="refAuthor">Medved, J.</span>, and <span class="refAuthor">R. Varga</span>, <span class="refTitle">"Path Computation Element Communication Protocol (PCEP) Extensions for Stateful PCE"</span>, <span class="seriesInfo">RFC 8231</span>, <span class="seriesInfo">DOI 10.17487/RFC8231</span>, <time datetime="2017-09" class="refDate">September 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8231">https://www.rfc-editor.org/rfc/rfc8231</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8453">[RFC8453]</dt>
+        <dd>
+<span class="refAuthor">Ceccarelli, D., Ed.</span> and <span class="refAuthor">Y. Lee, Ed.</span>, <span class="refTitle">"Framework for Abstraction and Control of TE Networks (ACTN)"</span>, <span class="seriesInfo">RFC 8453</span>, <span class="seriesInfo">DOI 10.17487/RFC8453</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8453">https://www.rfc-editor.org/rfc/rfc8453</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8990">[RFC8990]</dt>
       <dd>
