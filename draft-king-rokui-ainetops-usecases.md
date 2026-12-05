@@ -276,16 +276,6 @@ is executed.
 supervises its behavior and can intervene, suspend, correct, or terminate
 it.
 
-* AI Guardrail:
-: A mechanism that constrains the inputs, outputs, or actions of an agent
-to an operator-defined safe envelope; see {{?I-D.wnd-opsawg-icon-ps}} for a
-discussion of guardrails and their limitations.
-
-* Trajectory Record:
-: A structured trace of the reasoning steps, tool invocations, actions, and
-observations that an agent follows to reach its conclusion, used for
-observability, evaluation, and accountability.
-
 * Closed-Loop Optimization:
 : Automated feedback-driven processes for continuously improving network
 performance and reliability.
@@ -1152,8 +1142,6 @@ Key interaction modes between human operators and agents include:
   assistant on agent performance or misbehavior (e.g.,
   incorrect configuration suggestions) to drive continuous improvement.
 
-The observability, intervention, and control mechanisms that make human
-oversight possible are discussed in {{icon-sec}}.
 
 # AINetOps Scenarios and Use-cases {#use-cases}
 
@@ -1724,7 +1712,7 @@ oversight possible are discussed in {{icon-sec}}.
    *  Architecture
 
       The Abstraction and Control of Traffic Engineered Networks (ACTN)
-      ACTN [RFC8453] architecture provides a framework for virtualized
+      ACTN {{?RFC8453}} architecture provides a framework for virtualized
       network resource control and abstraction, enabling efficient
       multi-layer coordination between packet and optical networks.  It
       defines key functional components like the Multi-Domain
@@ -1741,12 +1729,12 @@ oversight possible are discussed in {{icon-sec}}.
       PCE delivers these computed routes to the LSP’s head end via the
       Path Computation Element Communication Protocol (PCEP).
 
-      The PCE architecture [RFC4655] enables efficient path computation
+      The PCE architecture {{?RFC4655}} enables efficient path computation
       for traffic-engineered networks by offloading complex calculations
-      to a dedicated entity.  Stateful PCE [RFC8051] and [RFC8231]
+      to a dedicated entity.  Stateful PCE {{?RFC8051}} and {{?RFC8231}}
       extends the PCE framework by maintaining real-time network state
       awareness, allowing dynamic path optimization across layers.  The
-      Hierarchical PCE (H-PCE) [RFC6805] architecture supports multi-
+      Hierarchical PCE (H-PCE) {{?RFC6805}} architecture supports multi-
       layer and multi-domain path computation by allowing collaboration
       between multiple PCEs.
 
@@ -2783,124 +2771,10 @@ oversight possible are discussed in {{icon-sec}}.
       standards (OPSAWG) could standardize this use case, leveraging
       frameworks proposed in Section 6.17 and Section 6.18.
 
-# Agent Observability, Intervention, and Control {#icon-sec}
-
-   The considerations in this section are cross-cutting: they apply to
-   several of the operational benefits and use cases described in this
-   document rather than constituting a single use case.  In particular,
-   closed-loop automation ({{closed-loop}}), multi-agent interworking
-   ({{multi-agent}}), human-on-the-loop collaboration
-   ({{human-on-the-loop}}), and the agentic workflows of the use cases in
-   {{use-cases}} all rely on increasing levels of agent autonomy.
-   Because AI-native operations may be non-deterministic, network
-   management agents can misbehave or deviate from expected behavior.
-   Static AI guardrails, operating at the input/output or pre-action
-   filter level, are insufficient for the full operational lifecycle:
-   they often cannot detect, interrupt, or recover from unanticipated
-   behaviors occurring at machine speed.
-
-   This section therefore addresses the continuous observability of
-   network management agent behavior, the ability of human operators to
-   intervene when an agent goes wrong (e.g., task suspension, rollback
-   to a last known safe state, or termination), and the control of what
-   an agent is permitted to do before and during action execution.  The
-   ICON effort is exploring the use cases, requirements, and
-   solutions in this space: {{?I-D.wnd-opsawg-icon-ps}} analyzes the
-   problem space and the gaps in current approaches, and
-   {{?I-D.mcw-opsawg-icon-requirements}} defines an architectural framework
-   (human oversight, an agent management plane, and an agent enforcement
-   plane) and the corresponding observability, control, and intervention
-   requirements.  The key challenges identified include:
-
-   *  Limited transparency in agent planning and decision-making.
-
-   *  Difficulty attributing accountability to a specific agent entity
-      or human.
-
-   *  Lack of a standardized way to benchmark network management agents.
-
-   *  Lack of human oversight of long-running autonomous workflows.
-
-   *  Lack of rollback and termination commands, and of a bidirectional
-      interaction channel between the human operator and the network
-      management agent.
-
-   The following aspects apply across the use cases identified above:
-
-   *  Architecture
-
-      Observability, evaluation, intervention, and control components
-      attach to the agents introduced in the use cases above (e.g., the
-      AINetOps assistant front-end and the network management agents of
-      {{use-cases}}), forming the agent management plane described in
-      {{?I-D.mcw-opsawg-icon-requirements}}.  Agent behavior is captured as trajectory records:
-      structured traces of the reasoning sequence, actions, and
-      observations an agent follows to reach its conclusion.  A human
-      oversight channel allows operators to monitor these records,
-      inject policy, and take corrective action.
-
-   *  Interfaces and APIs
-
-      Two interoperability interfaces are identified: a telemetry
-      interface carrying the traces, logs, and metrics that characterize
-      agent behavior and operational state, and a human-agent
-      interaction interface through which operators intervene in and
-      control agent operation.
-
-   *  Protocols
-
-      Telemetry protocol extensions are needed for agent behavior
-      observability.  Where possible, solutions should be built in a
-      modular way using existing IETF protocols (e.g., NETCONF {{?RFC6241}}
-      or RESTCONF {{?RFC8040}} for provisioning intervention and control
-      policies), with protocol choices made only after the functional
-      requirements have been agreed.  Coordination with the
-      OpenTelemetry community is also anticipated.
-
-   *  Data Models
-
-      A common schema and information model for agent observability is a
-      key gap: trace, log, and metric structures for agent behavior,
-      trajectory records supporting auditability and accountability, and
-      policy elements for intervention and for control.  Such models
-      would complement the AI agent audit log and governance parameters
-      proposed in {{?I-D.smith-opsawg-ai-network-governance}}.
-
-   *  Processes and Procedures
-
-      Human operators retain authority for monitoring, policy injection,
-      emergency interruption, and corrective actions, consistent with
-      the human-in-the-loop framework of {{?I-D.irtf-nmrg-llm-nm}}.
-      Evaluation processes use trajectory records to assess how an agent
-      solved a problem and whether it operated within its permitted
-      boundaries.
-
-   *  Alignment with IETF
-
-      This work aligns with the ICON effort ({{?I-D.wnd-opsawg-icon-ps}},
-      {{?I-D.mcw-opsawg-icon-requirements}}), discussed on the OPSAWG and
-      AINETOPS mailing lists, and with the AINETOPS activity described in
-      {{prior-work}}.  Agent discovery, trust and
-      authorization, and agent-to-agent communication are explicitly out
-      of scope of ICON; those aspects are addressed by the DAWN and
-      AGENTPROTO activities discussed in {{multi-agent}}.
-
 # Security Considerations
 
 This document describes use cases and does not define a protocol or data
-model. However, the network management agents it describes act on
-production networks, and their behavior may be non-deterministic. The
-principal security considerations are therefore those discussed in
-{{icon-sec}}: an agent may be manipulated through its inputs (e.g., prompt
-injection), may exceed its intended authorization scope, or may take
-actions whose effects are difficult to attribute or reverse. Mitigations
-include least-privilege authorization of agents, human approval of
-high-risk actions, tamper-evident trajectory records to support audit and
-accountability, and the ability to suspend, roll back, or terminate an
-agent's actions. Security considerations for the observability, control,
-and intervention mechanisms themselves are discussed in
-{{?I-D.mcw-opsawg-icon-requirements}}. Future versions of this document
-will expand this section as the use cases mature.
+model.
 
 --- back
 
